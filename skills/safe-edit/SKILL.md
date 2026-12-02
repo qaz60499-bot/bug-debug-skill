@@ -31,6 +31,7 @@ Use this skill when modifying an existing codebase and the user expects focused,
 - Do not update dependencies unless needed for the task.
 - Do not mix refactoring with bug fixes unless explicitly requested.
 - For bugs, change only the evidence-supported causal point. A failed fix broadens investigation, not the edit boundary; return to `bug-triage` before another patch without new evidence.
+- This causal-fix rule governs accepted repairs. Bounded temporary probes or isolated experimental edits may gather evidence first: follow `bug-triage`, define the observation and cleanup, preserve unrelated state, and remove or review those edits before delivery.
 - Do not add fallback, retry, watchdog, or another recovery/state mechanism unless causal evidence makes it necessary for the requested fix.
 - Do not overwrite or absorb unrelated existing changes; leave them untouched when ownership is unclear.
 - If a safer partial fix exists, prefer it over a risky broad rewrite.

@@ -12,7 +12,7 @@ The workflow standardizes:
 4. Evidence states: CONFIRMED / SUSPECTED / UNKNOWN
 5. Conditional reverse-provenance investigation when static and runtime behavior diverge
 6. Forward Impact Trace before root-cause confirmation
-7. Minimal safe edits only after causal evidence closes
+7. Bounded diagnostic experiments, followed by minimal repairs supported by causal evidence
 8. Code review focused on correctness/state/data integrity
 9. Runtime / state / artifact / semantic verification
 10. Diagnosis-only mode after repeated failed fixes instead of stacking retry/fallback/watchdog mechanisms
@@ -25,7 +25,8 @@ The workflow standardizes:
 - `code-review` — correctness-first review
 - `test-and-verify` — risk-proportionate verification
 - `plan-before-code` — bounded planning for larger changes
-- `universal-reverse-engineering-router` — lightweight provenance investigation route
+- `universal-reverse-engineering` — full conditional provenance and artifact analysis workflow
+- `universal-reverse-engineering-router` — deprecated compatibility entry that forwards to the full skill
 - `architecture-review` — targeted architecture auditing, mechanism review and evidence-gated simplification
 
 ## Architecture Review
@@ -48,7 +49,11 @@ This is a portable archive without `node_modules`, local runtime output, credent
 
 ## Validation snapshot
 
-The archived version was regression-tested with:
+The 2026-12-02 update adds falsifiable experiments, failure-preserving input reduction, intermittent/order-dependent diagnostics, test/harness classification, and explicit verification limits. `safe-edit` now explicitly permits bounded diagnostic probes before accepting a permanent repair. Advanced methods load on demand from `bug-triage/references/diagnostic-experiments.md`.
+
+Current validation covers skill metadata, local reference resolution, unchanged invocation settings, synchronized content, and a manual review of routing/repair scenarios. It is not a measured improvement in autonomous repair success or a new live-model benchmark. See [REGRESSION.md](REGRESSION.md) for the evidence boundary.
+
+The **historical 2026-10-06 version** was reported as regression-tested with:
 
 - 36 / 36 unit tests passing
 - 344 / 344 deterministic contract checks passing
@@ -58,4 +63,4 @@ Live file-edit E2E coverage can still depend on the execution harness used by th
 
 ## Portability note
 
-This public archive intentionally removes machine-specific maintenance paths and runtime-instance details. Install or route to your own reverse-engineering capability when the reverse-provenance path is triggered.
+The debugging entry removes machine-specific maintenance paths and runtime-instance details. Install the included full `universal-reverse-engineering` skill when specialist provenance analysis is needed, following its own platform/tool requirements. Ordinary source/log/configuration diagnosis can continue without specialist tools; missing capability must remain explicit. The deprecated lightweight entry is not a standalone fallback.
